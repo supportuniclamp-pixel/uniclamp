@@ -12,6 +12,7 @@ import {
 } from '@/components/ui/carousel';
 import { images, projects, products } from '@/lib/site-data';
 import { Logo } from '@/components/Logo';
+import { PipeLoadingGraphic } from '@/components/ui/LoadingSpinner';
 export { Logo };
 const links = [{ to: '/', name: 'Home' }, { to: '/about', name: 'About' }, { to: '/projects', name: 'Projects' }, { to: '/products', name: 'Products' }, { to: '/certifications', name: 'Certifications' }, { to: '/contact', name: 'Contact Us' }] as const;
 
@@ -98,12 +99,21 @@ export function SiteHeader() {
       </div>
       {open && (
         <nav className="mobile-nav" aria-label="Mobile navigation">
-          <Logo />
           {links.map(l => (
-            <Link key={l.to} href={l.to} onClick={handleNavClick}>
+            <Link
+              key={l.to}
+              href={l.to}
+              onClick={handleNavClick}
+              className={pathname === l.to ? 'active' : ''}
+            >
               {l.name}
             </Link>
           ))}
+          <Button variant="brand" asChild className="mt-2 w-full justify-center">
+            <Link href="/contact" onClick={handleNavClick}>
+              Get In Touch <ArrowUpRight />
+            </Link>
+          </Button>
         </nav>
       )}
     </header>
@@ -111,20 +121,20 @@ export function SiteHeader() {
 }
 const HERO_SLIDES = [
   {
-    url: typeof images.factory === 'string' ? images.factory : (images.factory as any).src,
-    alt: 'High precision industrial pipe manufacturing and storage plant',
+    url: images.factory,
+    alt: 'Precision industrial pipe manufacturing and storage facility',
   },
   {
-    url: 'https://images.unsplash.com/photo-1504917599217-d4dc5ebe6122?w=1920&q=80',
-    alt: 'Heavy duty steel pipes and structural support assemblies',
+    url: images.heroClamps,
+    alt: 'Galvanized steel beam clamps, slotted strut channels and U-bolt pipe supports',
   },
   {
-    url: typeof images.products === 'string' ? images.products : (images.products as any).src,
-    alt: 'Engineered pipe clamps and industrial fixing systems',
+    url: images.heroPiping,
+    alt: 'Overhead industrial piping corridor mounted on strut trapeze frames and pipe clamps',
   },
   {
-    url: 'https://images.unsplash.com/photo-1581092160607-ee22621dd758?w=1920&q=80',
-    alt: 'Industrial pipe plant engineering, fitting and inspection',
+    url: images.heroInfrastructure,
+    alt: 'Industrial infrastructure steelwork with pipe roller supports, strut channels and clamps',
   },
 ];
 
@@ -144,6 +154,8 @@ export function Hero({
   children?: React.ReactNode;
 }) {
   const [currentSlide, setCurrentSlide] = useState(0);
+  const heroRef = useRef<HTMLElement>(null);
+  const parallaxRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (!home) return;
@@ -153,41 +165,77 @@ export function Hero({
     return () => clearInterval(interval);
   }, [home]);
 
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+
+    let rafId = 0;
+    const updateParallax = () => {
+      rafId = 0;
+      const section = heroRef.current;
+      const layer = parallaxRef.current;
+      if (!section || !layer) return;
+      const rect = section.getBoundingClientRect();
+      if (rect.bottom < 0 || rect.top > window.innerHeight) return;
+      const maxShift = rect.height * 0.24;
+      const offset = Math.max(-maxShift, Math.min(maxShift, -rect.top * 0.42));
+      layer.style.transform = `translate3d(0, ${offset.toFixed(2)}px, 0)`;
+    };
+
+    const onScroll = () => {
+      if (!rafId) {
+        rafId = window.requestAnimationFrame(updateParallax);
+      }
+    };
+
+    updateParallax();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+      if (rafId) window.cancelAnimationFrame(rafId);
+    };
+  }, []);
+
   return (
-    <section className={`hero ${home ? '' : 'page-hero'}`}>
-      {home ? (
-        <div className="hero-slides-wrapper" aria-hidden="true">
-          {HERO_SLIDES.map((slide, idx) => (
-            <img
-              key={`hero-slide-${idx}`}
-              src={slide.url}
-              alt={slide.alt}
-              className={`hero-slide ${currentSlide === idx ? 'active' : ''}`}
-              loading={idx === 0 ? 'eager' : 'lazy'}
-              width="1920"
-              height="1024"
-            />
-          ))}
-          <div className="hero-indicators" role="tablist" aria-label="Slide indicators">
-            {HERO_SLIDES.map((_, idx) => (
-              <button
-                key={`hero-dot-${idx}`}
-                type="button"
-                onClick={() => setCurrentSlide(idx)}
-                className={`hero-indicator-dot ${currentSlide === idx ? 'active' : ''}`}
-                aria-label={`Jump to slide ${idx + 1}`}
+    <section ref={heroRef} className={`hero ${home ? '' : 'page-hero'}`}>
+      <div ref={parallaxRef} className="hero-parallax" aria-hidden="true">
+        {home ? (
+          <div className="hero-slides-wrapper">
+            {HERO_SLIDES.map((slide, idx) => (
+              <img
+                key={`hero-slide-${idx}`}
+                src={slide.url}
+                alt={slide.alt}
+                className={`hero-slide ${currentSlide === idx ? 'active' : ''}`}
+                loading="eager"
+                width="1920"
+                height="1024"
               />
             ))}
           </div>
+        ) : (
+          <img
+            src={image}
+            alt="Industrial engineering and manufacturing environment"
+            className="hero-img"
+            width="1920"
+            height="1024"
+          />
+        )}
+      </div>
+      {home && (
+        <div className="hero-indicators" role="tablist" aria-label="Slide indicators">
+          {HERO_SLIDES.map((_, idx) => (
+            <button
+              key={`hero-dot-${idx}`}
+              type="button"
+              onClick={() => setCurrentSlide(idx)}
+              className={`hero-indicator-dot ${currentSlide === idx ? 'active' : ''}`}
+              aria-label={`Jump to slide ${idx + 1}`}
+            />
+          ))}
         </div>
-      ) : (
-        <img
-          src={image}
-          alt="Industrial engineering and manufacturing environment"
-          className="hero-img"
-          width="1920"
-          height="1024"
-        />
       )}
       <div className="container hero-content">
         <div className="eyebrow animate-fade-up"><span className="badge-dot" />{label}</div>
@@ -219,6 +267,25 @@ export function Hero({
     </section>
   );
 }
+export function SectionFlowBackdrop({
+  variant = 'sage',
+}: {
+  variant?: 'sage' | 'gold' | 'emerald';
+}) {
+  return (
+    <div
+      className={`section-flow-backdrop section-flow-${variant}`}
+      aria-hidden="true"
+    >
+      <div className="flow-orb flow-orb-1" />
+      <div className="flow-orb flow-orb-2" />
+      <div className="flow-track flow-track-top">
+        <span className="flow-beam flow-beam-gold" />
+      </div>
+    </div>
+  );
+}
+
 export function Heading({ label, title, children }: { label: string; title: string; children?: React.ReactNode }) { return <Reveal><div className="section-heading"><div><div className="eyebrow text-primary">{label}</div><h2 className="section-title">{title}</h2></div>{children}</div></Reveal>; }
 export function ProductCards({ items = products, limit }: { items?: any[], limit?: number }) {
   const displayItems = limit ? items.slice(0, limit) : items;
@@ -246,7 +313,7 @@ export function ProductCards({ items = products, limit }: { items?: any[], limit
         }}
         className="w-full"
       >
-        <div className="flex items-center justify-between gap-4 mb-6">
+        <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
           <div className="flex items-center gap-2">
             <span className="text-xs uppercase font-bold tracking-wider text-muted-foreground flex items-center gap-2">
               <span className="w-2 h-2 rounded-full bg-secondary inline-block animate-pulse" />
@@ -344,28 +411,19 @@ export function Features() { return <div className="features">{[{ Icon: Cog, tit
 export function IndustryStrip() { return <div className="industry-strip"><div className="container industry-inner"><span>Supporting progress<br />across industries</span>{[{ Icon: Factory, name: 'Manufacturing' }, { Icon: Building2, name: 'Construction' }, { Icon: Wrench, name: 'Infrastructure' }, { Icon: Zap, name: 'Energy & Utilities' }].map(x => <div key={x.name} className="industry-item"><x.Icon strokeWidth={1.5} />{x.name}</div>)}</div></div>; }
 export function CTA() { return <section className="cta-band"><div className="container cta-inner"><div><div className="eyebrow mb-4"><span className="badge-dot" />YOUR NEXT PROJECT STARTS HERE</div><h2>Let’s build something <span className="text-stronger-animated">exceptional.</span></h2><p>The right products. The right expertise. <strong className="text-secondary font-semibold">A stronger partnership.</strong></p></div><Button variant="brand" size="lg" asChild className="btn-sheen hover-lift"><Link href="/contact">Contact Our Team <ArrowUpRight /></Link></Button></div></section>; }
 export function SiteFooter() {
-  const [subscribed, setSubscribed] = useState(false);
   return (
     <footer className="site-footer">
       <div className="container">
         <div className="footer-grid">
           <div>
             <Logo />
-            <div className="mt-4">
-              <span className="text-[11px] font-bold tracking-wider uppercase text-secondary block mb-1">
-                Primary Business
-              </span>
-              <p className="text-[13px] font-semibold text-white/90 mb-2">
-                Pipe Clamp Manufacturing &amp; Fixing Systems
-              </p>
-              <p className="text-[12px] opacity-75 leading-relaxed max-w-xs">
-                Precision-engineered pipe supports and fixing systems. Connecting ideas. Supporting progress.
-              </p>
-            </div>
+            <p className="text-[12px] opacity-75 leading-relaxed max-w-xs mt-3">
+              Precision-engineered pipe supports and fixing systems.
+            </p>
           </div>
 
           <div>
-            <h3>Explore UNIclamp</h3>
+            <h3>Explore</h3>
             {links.slice(1).map(l => (
               <Link key={l.to} href={l.to}>{l.name}</Link>
             ))}
@@ -376,78 +434,99 @@ export function SiteFooter() {
             {products.slice(0, 4).map(p => (
               <Link key={p.slug} href={`/products/${p.slug}`}>{p.name}</Link>
             ))}
-            <Link href="/products" className="font-semibold text-secondary mt-2 inline-flex items-center gap-1">
+            <Link href="/products" className="font-semibold text-secondary mt-1 inline-flex items-center gap-1">
               View All Products <ArrowRight size={12} />
             </Link>
           </div>
 
           <div>
-            <h3>Registered Office</h3>
-            <p className="text-[11px] font-bold text-white/95 uppercase tracking-wide mb-1">
-              PIPE SUPPORTS AND FIXING SYSTEMS PRIVATE LIMITED
+            <h3>Contact &amp; Office</h3>
+            <p className="text-[11px] font-bold text-white/95 uppercase tracking-wide mb-1.5">
+              PIPE SUPPORTS AND FIXING SYSTEMS PVT LTD
             </p>
-            <p className="text-[12px] leading-relaxed opacity-80">
-              F-C/705 Bhagirath Residency, Ganesh Nagar, Badlapur E.D., Ambarnath, Thane – 421503, Maharashtra, India
-            </p>
-          </div>
-        </div>
-
-        {/* Branded strip replicating reference UI with UNIclamp project color theme */}
-        <div className="mt-12 pt-8 border-t border-white/15">
-          <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6 pb-6">
-            <div className="flex flex-col sm:flex-row sm:items-center gap-6 sm:gap-10">
-              <div className="shrink-0">
-                <Logo size="lg" />
+            <div className="space-y-1.5 text-[12px] text-white/80">
+              <div className="flex items-start gap-2">
+                <MapPin size={14} className="text-secondary shrink-0 mt-1" />
+                <span className="leading-snug">
+                  F-C/705 Bhagirath Residency, Ganesh Nagar, Badlapur E.D., Ambarnath, Thane – 421503, Maharashtra, India
+                </span>
               </div>
-            </div>
-
-            <div className="shrink-0 flex items-center lg:justify-end">
-              <div className="flex items-center gap-3">
-                <div className="w-1.5 h-10 bg-secondary rounded-full" />
-                <div>
-                  <span className="font-heading font-extrabold text-base tracking-wider text-white block leading-none">
-                    UNIclamp
-                  </span>
-                  <span className="text-[10px] tracking-widest uppercase text-secondary/90 font-medium block mt-1">
-                    Quality &amp; Precision Pipe Supports
-                  </span>
-                </div>
+              <div className="flex items-center gap-2">
+                <Phone size={13} className="text-secondary shrink-0" />
+                <a href="tel:+919579294968" className="!m-0 !inline hover:text-secondary transition-colors">
+                  +91 9579294968
+                </a>
               </div>
-            </div>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-y-3 gap-x-8 text-[12.5px] text-white/80 py-4 border-t border-white/10">
-            <div className="inline-flex items-center gap-2">
-              <MapPin size={15} className="text-secondary shrink-0" />
-              <span>F-C/705 Bhagirath Residency, Ganesh Nagar, Badlapur, Thane – 421503, India</span>
-            </div>
-            <div className="inline-flex items-center gap-2">
-              <Phone size={14} className="text-secondary shrink-0" />
-              <a href="tel:+919579294968" className="hover:text-secondary transition-colors font-medium">
-                +91 9579294968
-              </a>
-            </div>
-            <div className="inline-flex items-center gap-2">
-              <Mail size={14} className="text-secondary shrink-0" />
-              <a href="mailto:pipesupportsystems@gmail.com" className="hover:text-secondary transition-colors font-medium">
-                pipesupportsystems@gmail.com
-              </a>
+              <div className="flex items-center gap-2">
+                <Mail size={13} className="text-secondary shrink-0" />
+                <a href="mailto:pipesupportsystems@gmail.com" className="!m-0 !inline hover:text-secondary transition-colors">
+                  pipesupportsystems@gmail.com
+                </a>
+              </div>
             </div>
           </div>
         </div>
 
-        <div className="footer-bottom mt-4">
-          <div className="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-4">
-            <span>© 2026 UNIclamp. All rights reserved.</span>
-            <span className="hidden sm:inline opacity-40">|</span>
-            <span>PIPE SUPPORTS &amp; FIXING SYSTEMS PVT LTD</span>
-          </div>
-          <span>Primary Business: Pipe Clamp Manufacturing</span>
+        <div className="footer-bottom">
+          <span>© 2026 UNIclamp · PIPE SUPPORTS &amp; FIXING SYSTEMS PVT LTD. All rights reserved.</span>
+          <span>Pipe Clamp Manufacturing</span>
         </div>
       </div>
     </footer>
   );
 }
+function PipeSplashOverlay({ pathname }: { pathname: string }) {
+  const [loaderState, setLoaderState] = useState<'visible' | 'fading' | 'hidden'>('visible');
+  const firstMountRef = useRef(true);
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setLoaderState('hidden');
+      return;
+    }
+
+    const duration = firstMountRef.current ? 6000 : 1500;
+    firstMountRef.current = false;
+    setLoaderState('visible');
+
+    const fadeTimer = window.setTimeout(() => setLoaderState('fading'), duration);
+    const hideTimer = window.setTimeout(() => setLoaderState('hidden'), duration + 420);
+
+    return () => {
+      window.clearTimeout(fadeTimer);
+      window.clearTimeout(hideTimer);
+    };
+  }, [pathname]);
+
+  return (
+    <div
+      onClick={() => setLoaderState('hidden')}
+      aria-hidden="true"
+      className={`fixed inset-0 z-[70] flex flex-col items-center justify-center bg-gradient-to-br from-[#0c2718] via-[#143e26] to-[#0f301d] transition-opacity duration-400 ${
+        loaderState === 'hidden'
+          ? 'hidden pointer-events-none'
+          : loaderState === 'fading'
+            ? 'opacity-0 pointer-events-none'
+            : 'opacity-100'
+      }`}
+    >
+      <PipeLoadingGraphic />
+      <div className="mt-2 text-center space-y-2">
+        <div className="font-heading text-lg font-extrabold tracking-widest text-white">
+          UNI<span className="text-[#f6c042]">clamp</span>
+        </div>
+        <div className="w-48 h-1 rounded-full bg-white/15 overflow-hidden mx-auto">
+          <div className="h-full bg-gradient-to-r from-[#f6c042] via-[#fff2c2] to-[#f6c042] pipe-progress-bar" />
+        </div>
+        <p className="text-[10px] uppercase tracking-[0.2em] font-bold text-white/75">
+          Aligning Pipe Supports...
+        </p>
+      </div>
+    </div>
+  );
+}
+
 export function Layout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
 
@@ -462,6 +541,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
 
   return (
     <>
+      <PipeSplashOverlay pathname={pathname} />
       <SiteHeader />
       <main>{children}</main>
       <CTA />

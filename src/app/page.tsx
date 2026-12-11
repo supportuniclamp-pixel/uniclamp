@@ -1,16 +1,19 @@
 import Link from 'next/link';
 import { ArrowUpRight, ShieldCheck, Crosshair, Layers, Handshake } from 'lucide-react';
-import { Layout, Hero, Heading, IndustryStrip, ProductCards, ProjectCards, Features } from '@/components/site';
+import { Layout, Hero, Heading, IndustryStrip, ProductCards, ProjectCards, Features, SectionFlowBackdrop } from '@/components/site';
+import { TestimonialsSection } from '@/components/testimonials-section';
 import { Button } from '@/components/ui/button';
 import { images, pageHead } from '@/lib/site-data';
 import dbConnect from '@/lib/db';
 import Product from '@/models/Product';
 import Category from '@/models/Category';
 import Project from '@/models/Project';
+import Testimonial from '@/models/Testimonial';
 
 export default async function Home() {
   let dbProducts = [];
   let dbProjects = [];
+  let dbTestimonials = [];
   try {
     await dbConnect();
     dbProducts = await Product.find({ isActive: true }).populate({ path: 'category', model: Category }).sort({ createdAt: -1 }).limit(12).lean();
@@ -18,6 +21,9 @@ export default async function Home() {
 
     dbProjects = await Project.find({ isActive: true }).sort({ displayOrder: 1, createdAt: -1 }).limit(3).lean();
     dbProjects = JSON.parse(JSON.stringify(dbProjects));
+
+    dbTestimonials = await Testimonial.find({ isActive: true }).sort({ createdAt: -1 }).limit(24).lean();
+    dbTestimonials = JSON.parse(JSON.stringify(dbTestimonials));
   } catch (e) {
     console.error(e);
   }
@@ -97,7 +103,8 @@ export default async function Home() {
           </div>
         </div>
       </section>
-      <section className="section bg-muted">
+      <section className="section section-themed">
+        <SectionFlowBackdrop variant="sage" />
         <div className="container">
           <Heading label="BUILT AROUND YOUR NEEDS" title="Our Product Solutions">
             <Button asChild variant="outline">
@@ -107,7 +114,8 @@ export default async function Home() {
           <ProductCards items={dbProducts.length > 0 ? dbProducts : undefined} />
         </div>
       </section>
-      <section className="section">
+      <section className="section section-themed">
+        <SectionFlowBackdrop variant="gold" />
         <div className="container">
           <Heading label="ENGINEERING IN ACTION" title="Supporting ambitious projects.">
             <Button asChild variant="outline">
@@ -118,13 +126,16 @@ export default async function Home() {
           <p className="notice">Illustrative project applications. Actual project references to be confirmed.</p>
         </div>
       </section>
-      <section className="section bg-muted">
+      <section className="section section-themed">
+        <SectionFlowBackdrop variant="sage" />
         <div className="container">
           <Heading label="THE UNICLAMP DIFFERENCE" title="More than products. A better partner." />
           <Features />
         </div>
       </section>
-      <section className="section">
+      <TestimonialsSection initialItems={dbTestimonials} />
+      <section className="section section-themed">
+        <SectionFlowBackdrop variant="emerald" />
         <div className="container split items-start">
           <div>
             <div className="eyebrow text-primary">QUALITY AT EVERY STEP</div>

@@ -19,7 +19,7 @@ import {
   Sparkles,
 } from 'lucide-react';
 import * as Dialog from '@radix-ui/react-dialog';
-import { Layout, Hero, Heading, Features } from '@/components/site';
+import { Layout, Hero, Heading, Features, SectionFlowBackdrop } from '@/components/site';
 import { Button } from '@/components/ui/button';
 import { certificates as fallbackCertificates } from '@/lib/site-data';
 
@@ -70,7 +70,8 @@ export default function Quality() {
         description="A commitment to thoughtful engineering, responsible processes and continuous improvement."
       />
 
-      <section className="section">
+      <section className="section section-themed">
+        <SectionFlowBackdrop variant="sage" />
         <div className="container">
           <Heading
             label="QUALITY & STANDARDS"

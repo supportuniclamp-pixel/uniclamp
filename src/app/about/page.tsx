@@ -13,10 +13,11 @@ import {
   TrendingUp, 
   ArrowUpRight 
 } from 'lucide-react';
-import { Layout, Hero, Heading } from '@/components/site';
+import { Layout, Hero, Heading, SectionFlowBackdrop } from '@/components/site';
 import { images } from '@/lib/site-data';
 import { OurStoryExpandable } from '@/components/our-story-expandable';
 import { AboutUsExpandable } from '@/components/about-us-expandable';
+import { VisionMissionCards } from '@/components/vision-mission-cards';
 
 export const metadata = {
   title: 'About Us | Pipe Supports and Fixing Systems Private Limited (UNIclamp)',
@@ -161,7 +162,8 @@ export default function About() {
       </section>
 
       {/* Vision & Mission Cards */}
-      <section className="section bg-muted/70 relative">
+      <section className="section section-themed relative">
+        <SectionFlowBackdrop variant="sage" />
         <div className="container">
           <div className="max-w-2xl mx-auto text-center mb-14">
             <div className="eyebrow text-primary justify-center">OUR GUIDING PRINCIPLES</div>
@@ -171,132 +173,7 @@ export default function About() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-stretch">
-            {/* Vision Card */}
-            <div className="bg-white rounded-xl p-8 md:p-10 border border-border shadow-sm hover:shadow-md transition-all duration-300 flex flex-col justify-between relative overflow-hidden group">
-              <div className="absolute top-0 left-0 right-0 h-1.5 bg-primary group-hover:bg-secondary transition-colors duration-300" />
-              <div>
-                <div className="flex items-center gap-3.5 mb-5">
-                  <div className="w-12 h-12 rounded-lg bg-primary/10 text-primary flex items-center justify-center font-bold">
-                    <Compass size={26} strokeWidth={1.75} />
-                  </div>
-                  <div>
-                    <span className="text-[11px] font-bold tracking-widest uppercase text-muted-foreground block">
-                      LOOKING AHEAD
-                    </span>
-                    <h3 className="text-2xl font-bold text-primary m-0">Our Vision</h3>
-                  </div>
-                </div>
-
-                <div className="p-4 rounded-lg bg-muted/60 border border-primary/10 mb-6">
-                  <div className="text-xs font-bold uppercase tracking-wider text-primary/70 mb-1">Official Vision Statement:</div>
-                  <p className="text-sm font-semibold text-primary italic leading-relaxed">
-                    &ldquo;To become a trusted name in pipe supports and fixing systems, supporting progress through quality, innovation, and engineering excellence.&rdquo;
-                  </p>
-                </div>
-
-                <div className="space-y-4 text-sm copy text-muted-foreground leading-relaxed">
-                  <p>
-                    At Pipe Supports and Fixing Systems Private Limited, our vision is to become a trusted and recognized leader in the pipe supports and fixing systems industry by delivering innovative, reliable, and high-quality engineering solutions.
-                  </p>
-                  <p>
-                    We aspire to set new benchmarks in product quality, technical excellence, and customer satisfaction through continuous innovation, advanced manufacturing practices, and a commitment to reliability. Our goal is to support the growth of industrial, commercial, and infrastructure sectors with durable and efficient solutions that meet evolving industry requirements.
-                  </p>
-                  <p>
-                    We envision building long-term partnerships with our customers by understanding their needs, delivering consistent value, and maintaining the highest standards of integrity and professionalism.
-                  </p>
-                  <p>
-                    Through sustainable growth, continuous improvement, and a customer-first approach, we aim to contribute to the development of safer, stronger, and more efficient piping systems across diverse applications.
-                  </p>
-                  <p className="font-semibold text-primary pt-2">
-                    Our Vision: To become a trusted name in pipe supports and fixing systems, supporting progress through quality, innovation, and engineering excellence.
-                  </p>
-                </div>
-              </div>
-
-              <div className="pt-6 mt-6 border-t border-border flex items-center gap-2 text-xs font-semibold text-primary uppercase tracking-wider">
-                <CheckCircle2 size={16} className="text-secondary" />
-                Safer • Stronger • More Efficient Piping Systems
-              </div>
-            </div>
-
-            {/* Mission Card */}
-            <div className="bg-white rounded-xl p-8 md:p-10 border border-border shadow-sm hover:shadow-md transition-all duration-300 flex flex-col justify-between relative overflow-hidden group">
-              <div className="absolute top-0 left-0 right-0 h-1.5 bg-secondary" />
-              <div>
-                <div className="flex items-center gap-3.5 mb-5">
-                  <div className="w-12 h-12 rounded-lg bg-secondary/20 text-primary flex items-center justify-center font-bold">
-                    <Target size={26} strokeWidth={1.75} />
-                  </div>
-                  <div>
-                    <span className="text-[11px] font-bold tracking-widest uppercase text-muted-foreground block">
-                      OUR PURPOSE
-                    </span>
-                    <h3 className="text-2xl font-bold text-primary m-0">Our Mission</h3>
-                  </div>
-                </div>
-
-                <div className="p-4 rounded-lg bg-muted/60 border border-secondary/30 mb-6">
-                  <div className="text-xs font-bold uppercase tracking-wider text-primary/70 mb-1">Official Mission Statement:</div>
-                  <p className="text-sm font-semibold text-primary italic leading-relaxed">
-                    &ldquo;To engineer reliable support, deliver lasting quality, and build stronger partnerships through innovation and customer commitment.&rdquo;
-                  </p>
-                </div>
-
-                <div className="space-y-4 text-sm copy text-muted-foreground leading-relaxed">
-                  <p>
-                    At Pipe Supports and Fixing Systems Private Limited, our mission is to deliver high-quality, reliable, and cost-effective pipe support and fixing solutions that meet the diverse needs of industrial, commercial, and infrastructure projects.
-                  </p>
-                  <p>
-                    We are committed to providing products that combine strength, durability, precision, and ease of installation while maintaining a strong focus on quality, safety, and customer satisfaction.
-                  </p>
-                  <p>
-                    Through our product range, including Pipe Clamps, Strut Channels and Accessories, Rubber Support Inserts, and Anti-Vibration Products, we strive to offer dependable solutions that support efficient piping installations and meet the evolving requirements of our customers.
-                  </p>
-                  <div>
-                    <strong className="text-primary block mb-2 font-semibold">We aim to achieve our mission through:</strong>
-                    <ul className="space-y-2 list-none pl-0">
-                      <li className="flex items-start gap-2">
-                        <CheckCircle2 size={16} className="text-secondary shrink-0 mt-0.5" />
-                        <span><strong>Quality Excellence:</strong> Maintaining consistent product quality and reliability.</span>
-                      </li>
-                      <li className="flex items-start gap-2">
-                        <CheckCircle2 size={16} className="text-secondary shrink-0 mt-0.5" />
-                        <span><strong>Customer Satisfaction:</strong> Understanding customer needs and delivering practical, value-driven solutions.</span>
-                      </li>
-                      <li className="flex items-start gap-2">
-                        <CheckCircle2 size={16} className="text-secondary shrink-0 mt-0.5" />
-                        <span><strong>Innovation:</strong> Continuously improving our products, designs, and processes.</span>
-                      </li>
-                      <li className="flex items-start gap-2">
-                        <CheckCircle2 size={16} className="text-secondary shrink-0 mt-0.5" />
-                        <span><strong>Reliability:</strong> Providing dependable products and responsive customer service.</span>
-                      </li>
-                      <li className="flex items-start gap-2">
-                        <CheckCircle2 size={16} className="text-secondary shrink-0 mt-0.5" />
-                        <span><strong>Long-Term Partnerships:</strong> Building lasting relationships through trust, transparency, and professionalism.</span>
-                      </li>
-                      <li className="flex items-start gap-2">
-                        <CheckCircle2 size={16} className="text-secondary shrink-0 mt-0.5" />
-                        <span><strong>Continuous Growth:</strong> Embracing new technologies and responsible business practices to create sustainable value.</span>
-                      </li>
-                    </ul>
-                  </div>
-                  <p className="pt-2">
-                    Our mission is to become a dependable partner for contractors, consultants, distributors, OEMs, and industrial customers by delivering solutions they can trust.
-                  </p>
-                  <p className="font-semibold text-primary">
-                    Our Mission: To engineer reliable support, deliver lasting quality, and build stronger partnerships through innovation and customer commitment.
-                  </p>
-                </div>
-              </div>
-
-              <div className="pt-6 mt-6 border-t border-border flex items-center gap-2 text-xs font-semibold text-primary uppercase tracking-wider">
-                <CheckCircle2 size={16} className="text-secondary" />
-                Reliable Support • Lasting Quality • Stronger Partnerships
-              </div>
-            </div>
-          </div>
+          <VisionMissionCards />
 
           {/* How We Achieve Our Mission */}
           <div className="mt-14 pt-12 border-t border-border">
