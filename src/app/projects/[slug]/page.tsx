@@ -1,4 +1,5 @@
 import { Layout, Hero, Heading, ProjectCards } from '@/components/site';
+import { ParallaxProjectImage } from '@/components/parallax-project-image';
 import { projects as defaultProjects, images } from '@/lib/site-data';
 import dbConnect from '@/lib/db';
 import Project from '@/models/Project';
@@ -73,16 +74,7 @@ export default async function Detail({ params }: { params: Promise<{ slug: strin
             <p className="copy animate-fade-up delay-200">{approachText}</p>
           </div>
           <div className="flex flex-col">
-            <div className="w-full overflow-hidden rounded-md bg-muted">
-              <img
-                className="w-full h-auto max-h-[360px] object-cover rounded-md"
-                src={projectImage}
-                alt={p.name}
-                loading="lazy"
-                width="1000"
-                height="800"
-              />
-            </div>
+            <ParallaxProjectImage src={projectImage} alt={p.name} />
             <table className="detail-table">
               <tbody>
                 <tr>

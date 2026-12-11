@@ -1,7 +1,7 @@
 "use client";
 import { useState, useEffect } from 'react';
 import { CheckCircle2 } from 'lucide-react';
-import { Layout, Hero, Heading, ProjectCards } from '@/components/site';
+import { Layout, Hero, Heading, ProjectCards, SectionFlowBackdrop } from '@/components/site';
 import { Button } from '@/components/ui/button';
 import { LoadingSpinner } from '@/components/ui/LoadingSpinner';
 import { projects as defaultProjects, images } from '@/lib/site-data';
@@ -44,7 +44,8 @@ export default function Projects() {
         image={images.building}
         description="From complex industrial environments to modern infrastructure, discover where precision-engineered systems make a difference."
       />
-      <section className="section">
+      <section className="section section-themed">
+        <SectionFlowBackdrop variant="gold" />
         <div className="container">
           <div className="split mb-14">
             <div>
