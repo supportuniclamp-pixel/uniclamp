@@ -475,9 +475,8 @@ export function SiteFooter() {
     </footer>
   );
 }
-function PipeSplashOverlay({ pathname }: { pathname: string }) {
+function PipeSplashOverlay() {
   const [loaderState, setLoaderState] = useState<'visible' | 'fading' | 'hidden'>('visible');
-  const firstMountRef = useRef(true);
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
@@ -486,18 +485,14 @@ function PipeSplashOverlay({ pathname }: { pathname: string }) {
       return;
     }
 
-    const duration = firstMountRef.current ? 6000 : 1500;
-    firstMountRef.current = false;
-    setLoaderState('visible');
-
-    const fadeTimer = window.setTimeout(() => setLoaderState('fading'), duration);
-    const hideTimer = window.setTimeout(() => setLoaderState('hidden'), duration + 420);
+    const fadeTimer = window.setTimeout(() => setLoaderState('fading'), 3000);
+    const hideTimer = window.setTimeout(() => setLoaderState('hidden'), 3420);
 
     return () => {
       window.clearTimeout(fadeTimer);
       window.clearTimeout(hideTimer);
     };
-  }, [pathname]);
+  }, []);
 
   return (
     <div
@@ -541,7 +536,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
 
   return (
     <>
-      <PipeSplashOverlay pathname={pathname} />
+      <PipeSplashOverlay />
       <SiteHeader />
       <main>{children}</main>
       <CTA />
