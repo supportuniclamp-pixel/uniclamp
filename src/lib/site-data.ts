@@ -1,7 +1,20 @@
 import factory from '@/assets/factory.jpg';
 import productsImage from '@/assets/products.jpg';
+import heroPiping from '@/assets/hero-piping.jpg';
+import heroClamps from '@/assets/hero-clamps.jpg';
+import heroInfrastructure from '@/assets/hero-infrastructure.jpg';
 
-export const images = { factory: typeof factory === 'string' ? factory : (factory as any).src, products: typeof productsImage === 'string' ? productsImage : (productsImage as any).src, building: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1000&q=80', engineer: 'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=1000&q=80' };
+const toSrc = (img: string | { src: string }) => (typeof img === 'string' ? img : img.src);
+
+export const images = {
+  factory: toSrc(factory),
+  products: toSrc(productsImage),
+  heroPiping: toSrc(heroPiping),
+  heroClamps: toSrc(heroClamps),
+  heroInfrastructure: toSrc(heroInfrastructure),
+  building: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1000&q=80',
+  engineer: 'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=1000&q=80',
+};
 export const products = [
   {
     slug: 'pipe-supports', name: 'Industrial Pipe Supports', category: 'Support systems', description: 'Dependable support. Exceptional performance. Engineered for demanding pipe installations.', application: 'Mechanical installations, HVAC, industrial piping and building services.', material: 'Galvanized steel / stainless steel', icon: 'pipe',

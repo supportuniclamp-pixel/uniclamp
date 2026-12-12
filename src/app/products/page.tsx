@@ -2,7 +2,7 @@
 import Link from 'next/link';
 import { useState, useEffect } from 'react';
 import { Plus, Minus, Layers, Circle, Wrench, ArrowUpRight } from 'lucide-react';
-import { Layout, Hero, Heading, ProductCards } from '@/components/site';
+import { Layout, Hero, Heading, ProductCards, SectionFlowBackdrop } from '@/components/site';
 import { Button } from '@/components/ui/button';
 import { LoadingSpinner } from '@/components/ui/LoadingSpinner';
 
@@ -77,7 +77,7 @@ export default function Products() {
                   {expanded === catId ? <Minus /> : <Plus />}
                 </Button>
                 {expanded === catId && (
-                  <div className="accordion-content" id={`panel-${catId}`} style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: '26px', padding: '24px 0 36px 0', width: '100%' }}>
+                  <div className="accordion-content" id={`panel-${catId}`} style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(260px, 100%), 1fr))', gap: '22px', padding: '20px 0 32px 0', width: '100%' }}>
                     {cat.products.map((p, idx) => (
                       <Link
                         key={p.slug || idx}
@@ -122,7 +122,8 @@ export default function Products() {
           )}
         </div>
       </section>
-      <section className="section bg-muted">
+      <section className="section section-themed">
+        <SectionFlowBackdrop variant="sage" />
         <div className="container">
           <Heading label="THE ESSENTIALS" title="Built to work together." />
           <ProductCards items={dbProducts.length > 0 ? dbProducts : undefined} />

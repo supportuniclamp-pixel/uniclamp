@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
 import { Layout, Hero, Heading, ProductCards } from '@/components/site';
+import { ProductImageZoom } from '@/components/product-image-zoom';
 import { Button } from '@/components/ui/button';
 import { products, images, pageHead } from '@/lib/site-data';
 import dbConnect from '@/lib/db';
@@ -46,8 +47,11 @@ export default async function Detail({ params }: { params: Promise<{ slug: strin
     <Layout>
       <Hero title={p.name} label={p.category?.name || 'Product'} description={p.shortDescription || p.description} />
       <section className="section">
-        <div className="container split">
-          <img src={p.images?.[0] || images.products} className="detail-image" alt={p.name} width="1536" height="1024" style={{ objectFit: 'cover' }} />
+        <div className="container split items-center">
+          <ProductImageZoom
+            images={p.images?.length > 0 ? p.images : [images.products]}
+            alt={p.name}
+          />
           <div>
             <Heading label="TECHNICAL OVERVIEW" title={p.name} />
             <p className="copy">{p.description}</p>
@@ -84,14 +88,11 @@ export default async function Detail({ params }: { params: Promise<{ slug: strin
                     <span className="text-xs font-bold uppercase tracking-wider text-muted-foreground block mb-3">
                       Technical Drawing / Packaging Specification Chart
                     </span>
-                    <div className="border border-gray-200 rounded-xl p-4 bg-[#fafbfc] flex items-center justify-center overflow-hidden">
-                      <img 
-                        src={p.specificationImage} 
-                        alt={`${p.name} Specifications and Packaging`} 
-                        className="max-h-[500px] w-auto max-w-full object-contain rounded-lg"
-                        loading="lazy"
-                      />
-                    </div>
+                    <ProductImageZoom
+                      images={[p.specificationImage]}
+                      alt={`${p.name} Specifications and Packaging`}
+                      frameClassName="h-[340px] sm:h-[460px]"
+                    />
                   </div>
                 ) : (
                   <div className="p-6 bg-gray-50 border border-dashed border-gray-300 rounded-lg text-center text-sm text-gray-500">
