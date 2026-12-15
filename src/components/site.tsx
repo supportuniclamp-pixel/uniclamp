@@ -480,11 +480,15 @@ function PipeSplashOverlay() {
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    if (
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
+      window.sessionStorage.getItem('uniclamp_loaded') === '1'
+    ) {
       setLoaderState('hidden');
       return;
     }
 
+    window.sessionStorage.setItem('uniclamp_loaded', '1');
     const fadeTimer = window.setTimeout(() => setLoaderState('fading'), 3000);
     const hideTimer = window.setTimeout(() => setLoaderState('hidden'), 3420);
 
