@@ -1,6 +1,7 @@
 "use client";
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
+import { toast } from 'react-toastify';
 import { Button } from '@/components/ui/button';
 import { Plus, Edit, Trash2, Eye, Upload } from 'lucide-react';
 import { BulkImportModal } from '@/components/admin/BulkImportModal';
@@ -30,10 +31,16 @@ export default function ProductsPage() {
   const handleDelete = async (id: string) => {
     if (!confirm('Are you sure you want to delete this product?')) return;
     try {
-      await fetch(`/api/products/${id}`, { method: 'DELETE' });
-      fetchProducts();
+      const res = await fetch(`/api/products/${id}`, { method: 'DELETE' });
+      if (res.ok) {
+        toast.success('Product deleted');
+        fetchProducts();
+      } else {
+        toast.error('Failed to delete product');
+      }
     } catch (err) {
       console.error(err);
+      toast.error('Error deleting product');
     }
   };
 
@@ -44,7 +51,7 @@ export default function ProductsPage() {
           <h1 className="text-3xl font-bold tracking-tight">Products</h1>
           <p className="text-sm text-gray-500 mt-1">Manage, add, and bulk import catalogue items.</p>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <Button
             variant="outline"
             className="flex items-center gap-2 border-slate-300 shadow-sm"
@@ -67,7 +74,8 @@ export default function ProductsPage() {
       />
 
       <div className="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden">
-        <table className="w-full text-left border-collapse">
+        <div className="overflow-x-auto">
+          <table className="w-full text-left border-collapse">
           <thead>
             <tr className="bg-gray-50 border-b border-gray-200">
               <th className="p-4 font-medium text-gray-600">Name</th>
@@ -119,6 +127,7 @@ export default function ProductsPage() {
             )}
           </tbody>
         </table>
+        </div>
       </div>
     </div>
   );

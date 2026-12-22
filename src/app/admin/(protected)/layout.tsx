@@ -16,6 +16,7 @@ import {
   X
 } from 'lucide-react';
 import { useState } from 'react';
+import { toast } from 'react-toastify';
 import uniclampMark from '@/assets/uniclamp-mark.png';
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
@@ -40,10 +41,12 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   const handleLogout = async () => {
     try {
       await fetch('/api/auth/logout', { method: 'POST' });
+      toast.info('Signed out of admin console');
       router.push('/admin/login');
       router.refresh();
     } catch (err) {
       console.error(err);
+      toast.error('Failed to sign out');
     }
   };
 
@@ -145,7 +148,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
       {/* Main Content Area */}
       <div className="flex-1 flex flex-col overflow-hidden">
         {/* Top Navbar */}
-        <header className="h-16 bg-white border-b border-gray-200/80 px-6 flex items-center justify-between shadow-xs">
+        <header className="h-16 bg-white border-b border-gray-200/80 px-4 sm:px-6 flex items-center justify-between shadow-xs">
           <div className="flex items-center gap-3">
             <button
               onClick={() => setSidebarOpen(true)}
@@ -179,7 +182,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
         </header>
 
         {/* Scrollable Viewport */}
-        <main className="flex-1 overflow-auto p-6 md:p-8">
+        <main className="flex-1 overflow-auto p-4 sm:p-6 md:p-8">
           <div className="max-w-7xl mx-auto">
             {children}
           </div>

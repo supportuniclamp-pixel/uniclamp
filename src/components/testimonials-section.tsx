@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from 'react';
+import { toast } from 'react-toastify';
 import {
   Star,
   Quote,
@@ -112,13 +113,16 @@ export function TestimonialsSection({
       const data = await res.json();
 
       if (!res.ok) {
-        setErrorMsg(data.error || 'Failed to submit testimonial.');
+        const msg = data.error || 'Failed to submit testimonial.';
+        setErrorMsg(msg);
+        toast.error(msg);
         return;
       }
 
       setItems((prev) => [data, ...prev]);
       api?.scrollTo(0);
       setSuccessMsg('Thank you! Your testimonial has been posted.');
+      toast.success('Thank you! Your testimonial has been posted.');
       setForm({
         name: '',
         role: '',
@@ -132,7 +136,9 @@ export function TestimonialsSection({
         setSuccessMsg('');
       }, 900);
     } catch {
-      setErrorMsg('Network error while submitting testimonial.');
+      const msg = 'Network error while submitting testimonial.';
+      setErrorMsg(msg);
+      toast.error(msg);
     } finally {
       setSubmitting(false);
     }

@@ -1,6 +1,7 @@
 "use client";
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
+import { toast } from 'react-toastify';
 import { Button } from '@/components/ui/button';
 import { Plus, Edit, Trash2, ExternalLink } from 'lucide-react';
 
@@ -28,18 +29,24 @@ export default function ProjectsPage() {
   const handleDelete = async (id: string) => {
     if (!confirm('Are you sure you want to delete this project?')) return;
     try {
-      await fetch(`/api/projects/${id}`, { method: 'DELETE' });
-      fetchProjects();
+      const res = await fetch(`/api/projects/${id}`, { method: 'DELETE' });
+      if (res.ok) {
+        toast.success('Project deleted');
+        fetchProjects();
+      } else {
+        toast.error('Failed to delete project');
+      }
     } catch (err) {
       console.error(err);
+      toast.error('Error deleting project');
     }
   };
 
   return (
     <div>
-      <div className="flex justify-between items-center mb-6">
+      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
         <div>
-          <h1 className="text-3xl font-bold">Projects</h1>
+          <h1 className="text-2xl sm:text-3xl font-bold">Projects</h1>
           <p className="text-sm text-gray-500 mt-1">Manage showcase and client installation projects</p>
         </div>
         <Link href="/admin/projects/new">
@@ -72,7 +79,8 @@ export default function ProjectsPage() {
       </div>
 
       <div className="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden">
-        <table className="w-full text-left border-collapse">
+        <div className="overflow-x-auto">
+          <table className="w-full text-left border-collapse">
           <thead>
             <tr className="bg-gray-50 border-b border-gray-200">
               <th className="p-4 font-medium text-gray-600">Project Name</th>
@@ -135,6 +143,7 @@ export default function ProjectsPage() {
             )}
           </tbody>
         </table>
+        </div>
       </div>
     </div>
   );

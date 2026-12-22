@@ -265,8 +265,8 @@ export default function About() {
           </div>
 
           {/* Slogan Banner */}
-          <div className="mt-12 p-8 rounded-xl bg-primary text-primary-foreground text-center flex flex-col md:flex-row items-center justify-between gap-6">
-            <div className="text-left">
+          <div className="mt-12 p-5 sm:p-8 rounded-xl bg-primary text-primary-foreground text-center flex flex-col md:flex-row items-center justify-between gap-6">
+            <div className="text-center md:text-left">
               <span className="text-xs font-bold uppercase tracking-widest text-secondary block mb-1">
                 YOUR TRUSTED PARTNER FOR PIPE SUPPORT &amp; FIXING SOLUTIONS
               </span>
@@ -277,7 +277,7 @@ export default function About() {
                 Supporting Every Connection. Strengthening Every Project.
               </p>
             </div>
-            <div className="shrink-0 flex items-center gap-3">
+            <div className="shrink-0 flex flex-wrap justify-center items-center gap-3">
               <Link
                 href="/products"
                 className="px-5 py-2.5 rounded-md bg-secondary text-secondary-foreground font-bold text-xs uppercase tracking-wider hover:opacity-90 transition-opacity inline-flex items-center gap-1.5"

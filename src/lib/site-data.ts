@@ -3,6 +3,7 @@ import productsImage from '@/assets/products.jpg';
 import heroPiping from '@/assets/hero-piping.jpg';
 import heroClamps from '@/assets/hero-clamps.jpg';
 import heroInfrastructure from '@/assets/hero-infrastructure.jpg';
+import engineerPipes from '@/assets/engineer-pipes.jpg';
 
 const toSrc = (img: string | { src: string }) => (typeof img === 'string' ? img : img.src);
 
@@ -13,7 +14,7 @@ export const images = {
   heroClamps: toSrc(heroClamps),
   heroInfrastructure: toSrc(heroInfrastructure),
   building: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1000&q=80',
-  engineer: 'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=1000&q=80',
+  engineer: toSrc(engineerPipes),
 };
 export const products = [
   {

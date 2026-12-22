@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
+import { toast } from 'react-toastify';
 import { Button } from '@/components/ui/button';
 import { Plus, Edit, Trash2, ExternalLink, Award, FileText, CheckCircle2, XCircle } from 'lucide-react';
 
@@ -30,13 +31,14 @@ export default function CertificatesAdminPage() {
     try {
       const res = await fetch(`/api/certificates/${id}`, { method: 'DELETE' });
       if (res.ok) {
+        toast.success(`Certificate "${name}" deleted`);
         fetchCertificates();
       } else {
-        alert('Failed to delete certificate');
+        toast.error('Failed to delete certificate');
       }
     } catch (err) {
       console.error(err);
-      alert('Error deleting certificate');
+      toast.error('Error deleting certificate');
     }
   };
 

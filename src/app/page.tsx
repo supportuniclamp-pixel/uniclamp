@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { ArrowUpRight, ShieldCheck, Crosshair, Layers, Handshake } from 'lucide-react';
-import { Layout, Hero, Heading, IndustryStrip, ProductCards, ProjectCards, Features, SectionFlowBackdrop } from '@/components/site';
+import { Layout, Hero, Heading, IndustryStrip, FloatingLinearLine, ProductCards, ProjectCards, Features, SectionFlowBackdrop } from '@/components/site';
+import { HomeSearchSection } from '@/components/home-search-section';
 import { TestimonialsSection } from '@/components/testimonials-section';
 import { Button } from '@/components/ui/button';
 import { images, pageHead } from '@/lib/site-data';
@@ -9,6 +10,9 @@ import Product from '@/models/Product';
 import Category from '@/models/Category';
 import Project from '@/models/Project';
 import Testimonial from '@/models/Testimonial';
+
+export const dynamic = 'force-dynamic';
+export const revalidate = 0;
 
 export default async function Home() {
   let dbProducts = [];
@@ -52,6 +56,8 @@ export default async function Home() {
         description="Precision-engineered pipe supports and fixing systems. Built for demanding projects. Designed for lasting performance."
       />
       <IndustryStrip />
+      <FloatingLinearLine />
+      <HomeSearchSection />
       <section className="section" id="intro">
         <div className="container">
           <div className="split items-start">

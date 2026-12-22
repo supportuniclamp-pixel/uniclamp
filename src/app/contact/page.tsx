@@ -1,5 +1,6 @@
 "use client";
 import { useState } from 'react';
+import { toast } from 'react-toastify';
 import { ArrowUpRight, Building2, Mail, Wrench, CheckCircle2, Send, Sparkles } from 'lucide-react';
 import { Layout, Hero, Heading } from '@/components/site';
 import { Button } from '@/components/ui/button';
@@ -39,6 +40,7 @@ export default function Contact() {
       const data = await res.json();
       if (res.ok) {
         setSubmitted(true);
+        toast.success('Enquiry submitted successfully! Our team will respond shortly.');
         setFormData({
           fullName: '',
           company: '',
@@ -49,11 +51,15 @@ export default function Contact() {
           message: '',
         });
       } else {
-        setErrorMsg(data.error || 'Failed to submit enquiry. Please try again.');
+        const msg = data.error || 'Failed to submit enquiry. Please try again.';
+        setErrorMsg(msg);
+        toast.error(msg);
       }
     } catch (err) {
       console.error(err);
-      setErrorMsg('An error occurred. Please check your connection and try again.');
+      const msg = 'An error occurred. Please check your connection and try again.';
+      setErrorMsg(msg);
+      toast.error(msg);
     } finally {
       setSubmitting(false);
     }

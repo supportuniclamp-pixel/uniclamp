@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
+import { toast } from 'react-toastify';
 import { Button } from '@/components/ui/button';
 import { Trash2, Upload, FileText, CheckCircle2, AlertCircle } from 'lucide-react';
 
@@ -80,12 +81,14 @@ export function CertificateForm({ initialData }: { initialData?: any }) {
       const result = await res.json();
       if (type === 'image') {
         setFormData((prev) => ({ ...prev, imageUrl: result.url }));
+        toast.success('Certificate image uploaded');
       } else {
         setFormData((prev) => ({ ...prev, pdfUrl: result.url }));
+        toast.success('Certificate PDF uploaded');
       }
     } catch (err: any) {
       console.error(err);
-      alert(err.message || 'File upload failed');
+      toast.error(err.message || 'File upload failed');
     } finally {
       if (type === 'image') setUploadingImage(false);
       else setUploadingPdf(false);
@@ -109,15 +112,16 @@ export function CertificateForm({ initialData }: { initialData?: any }) {
       });
 
       if (res.ok) {
+        toast.success(initialData ? 'Certificate updated successfully!' : 'Certificate saved successfully!');
         router.push('/admin/certificates');
         router.refresh();
       } else {
         const err = await res.json();
-        alert(err.error || 'Failed to save certificate');
+        toast.error(err.error || 'Failed to save certificate');
       }
     } catch (err) {
       console.error(err);
-      alert('An unexpected error occurred while saving.');
+      toast.error('An unexpected error occurred while saving.');
     } finally {
       setLoading(false);
     }
