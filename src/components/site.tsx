@@ -1,7 +1,7 @@
 "use client";
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useEffect, useState, useRef, ReactNode } from 'react';
+import { useEffect, useLayoutEffect, useState, useRef, ReactNode } from 'react';
 import { ArrowRight, ArrowUpRight, Menu, X, Factory, Building2, Zap, Wrench, ShieldCheck, CheckCircle2, Cog, Leaf, Mail, Phone, MessageCircle, ChevronLeft, ChevronRight, MapPin } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import {
@@ -352,35 +352,35 @@ export function ProductCards({ items = products, limit }: { items?: any[], limit
 
             return (
               <CarouselItem key={p.slug || i} className="pl-6 basis-full md:basis-1/2 lg:basis-1/3">
-                <Link href={`/products/${p.slug}`} className="product-card group h-full">
-                  <div className="product-card-media">
-                    <span className="product-card-num">0{i + 1}</span>
-                    <span className="product-card-status">Standard Spec</span>
-                    <div className="product-card-img-wrap">
-                      <img
-                        src={imgSrc}
-                        alt={p.name}
-                        loading="lazy"
-                        width="600"
-                        height="450"
-                        className="product-card-img"
-                      />
+                  <Link href={`/products/${p.slug}`} scroll={true} className="product-card group h-full">
+                    <div className="product-card-media">
+                      <span className="product-card-num">0{i + 1}</span>
+                      <span className="product-card-status">Standard Spec</span>
+                      <div className="product-card-img-wrap">
+                        <img
+                          src={imgSrc}
+                          alt={p.name}
+                          loading="lazy"
+                          width="600"
+                          height="450"
+                          className="product-card-img"
+                        />
+                      </div>
                     </div>
-                  </div>
-                  <div className="product-card-body">
-                    <span className="product-card-category" title={catName}>
-                      {catName}
-                    </span>
-                    <h3 className="product-card-title">{p.name}</h3>
-                    <p className="product-card-desc">{description}</p>
-                    <div className="product-card-footer">
-                      <span className="product-card-action-text">Explore Specifications</span>
-                      <span className="product-card-action-btn">
-                        <ArrowUpRight size={17} />
+                    <div className="product-card-body">
+                      <span className="product-card-category" title={catName}>
+                        {catName}
                       </span>
+                      <h3 className="product-card-title">{p.name}</h3>
+                      <p className="product-card-desc">{description}</p>
+                      <div className="product-card-footer">
+                        <span className="product-card-action-text">Explore Specifications</span>
+                        <span className="product-card-action-btn">
+                          <ArrowUpRight size={17} />
+                        </span>
+                      </div>
                     </div>
-                  </div>
-                </Link>
+                  </Link>
               </CarouselItem>
             );
           })}
@@ -406,7 +406,7 @@ export function ProductCards({ items = products, limit }: { items?: any[], limit
     </div>
   );
 }
-export function ProjectCards({ items = projects.slice(0, 3) }: { items?: typeof projects }) { return <div className="product-grid">{items.map((p, i) => <Reveal delay={i * 100} key={p.slug} className="contents"><Link href={`/projects/${p.slug}`} className="project-card"><img src={p.image} alt={p.name} loading="lazy" width="1000" height="800" /><div className="project-info"><span className="card-kicker">{p.category}</span><h3>{p.name}</h3><p>{p.location}</p><ArrowUpRight className="project-arrow" size={23} /></div></Link></Reveal>)}</div>; }
+export function ProjectCards({ items = projects.slice(0, 3) }: { items?: typeof projects }) { return <div className="product-grid">{items.map((p, i) => <Reveal delay={i * 100} key={p.slug} className="contents"><Link href={`/projects/${p.slug}`} className="project-card"><img src={p.image || images.factory} alt={p.name} loading="lazy" width="1000" height="800" /><div className="project-info"><span className="card-kicker">{p.category}</span><h3>{p.name}</h3><p>{p.location}</p><ArrowUpRight className="project-arrow" size={23} /></div></Link></Reveal>)}</div>; }
 export function Features() { return <div className="features">{[{ Icon: Cog, title: 'Engineering Expertise', copy: 'Thoughtful design. Practical solutions. Precision at every stage.' }, { Icon: ShieldCheck, title: 'Quality Without Compromise', copy: 'A detail-driven approach to materials, processes and performance.' }, { Icon: Wrench, title: 'Solutions That Fit', copy: 'Flexible systems developed for real-world project requirements.' }, { Icon: Leaf, title: 'Built for the Long Run', copy: 'Reliable products and considered engineering for lasting value.' }].map((f, i) => <Reveal delay={i * 100} key={f.title}><div className="feature"><f.Icon size={30} strokeWidth={1.5} /><h3>{f.title}</h3><p className="copy">{f.copy}</p></div></Reveal>)}</div>; }
 export function IndustryStrip() { return <div className="industry-strip"><div className="container industry-inner"><span>Supporting progress<br />across industries</span>{[{ Icon: Factory, name: 'Manufacturing' }, { Icon: Building2, name: 'Construction' }, { Icon: Wrench, name: 'Infrastructure' }, { Icon: Zap, name: 'Energy & Utilities' }].map(x => <div key={x.name} className="industry-item"><x.Icon strokeWidth={1.5} />{x.name}</div>)}</div></div>; }
 export function CTA() { return <section className="cta-band"><div className="container cta-inner"><div><div className="eyebrow mb-4"><span className="badge-dot" />YOUR NEXT PROJECT STARTS HERE</div><h2>Let’s build something <span className="text-stronger-animated">exceptional.</span></h2><p>The right products. The right expertise. <strong className="text-secondary font-semibold">A stronger partnership.</strong></p></div><Button variant="brand" size="lg" asChild className="btn-sheen hover-lift"><Link href="/contact">Contact Our Team <ArrowUpRight /></Link></Button></div></section>; }
@@ -498,17 +498,17 @@ function PipeSplashOverlay() {
     };
   }, []);
 
+  if (loaderState === 'hidden') return null;
+
   return (
     <div
+      suppressHydrationWarning
       onClick={() => setLoaderState('hidden')}
       aria-hidden="true"
-      className={`fixed inset-0 z-[70] flex flex-col items-center justify-center bg-gradient-to-br from-[#0c2718] via-[#143e26] to-[#0f301d] transition-opacity duration-400 ${
-        loaderState === 'hidden'
-          ? 'hidden pointer-events-none'
-          : loaderState === 'fading'
-            ? 'opacity-0 pointer-events-none'
-            : 'opacity-100'
-      }`}
+      className={`fixed inset-0 z-[70] flex flex-col items-center justify-center bg-gradient-to-br from-[#0c2718] via-[#143e26] to-[#0f301d] transition-opacity duration-400 ${loaderState === 'fading'
+          ? 'opacity-0 pointer-events-none'
+          : 'opacity-100'
+        }`}
     >
       <PipeLoadingGraphic />
       <div className="mt-2 text-center space-y-2">
@@ -526,26 +526,82 @@ function PipeSplashOverlay() {
   );
 }
 
+const FLOATING_LINE_ITEMS = [
+  'Pipe Clamps with Rubber',
+  'Plain Split Clamps',
+  'Clevis Hangers',
+  'Sprinkler Clamps',
+  'Adjustable Roller Hangers',
+  'Girder Clamps',
+  'Pipe Roller Chairs',
+  'U-Bolts & U-Straps',
+  'Anti-Vibration Mounts & Pads',
+  'Sanitary Fixing Sets',
+  'Strut & Channel Systems',
+  'ASTM B 633 Electrogalvanized',
+  'MSS-SP-58 & BS 3974',
+];
+
+export function FloatingLinearLine() {
+  return (
+    <div className="floating-linear-strip" aria-label="UNIclamp product range highlights">
+      <div className="floating-linear-beam" aria-hidden="true" />
+      <div className="floating-linear-viewport">
+        <div className="floating-linear-track">
+          {[0, 1].map((dup) => (
+            <div className="floating-linear-group" key={dup} aria-hidden={dup === 1}>
+              {FLOATING_LINE_ITEMS.map((item) => (
+                <span className="floating-linear-item" key={`${dup}-${item}`}>
+                  <span className="floating-linear-dot" />
+                  <span>{item}</span>
+                </span>
+              ))}
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export function Layout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
 
-  useEffect(() => {
-    if (typeof window !== 'undefined') {
-      if ('scrollRestoration' in window.history) {
-        window.history.scrollRestoration = 'manual';
+    useLayoutEffect(() => {
+      if (typeof window !== 'undefined') {
+        if ('scrollRestoration' in window.history) {
+          window.history.scrollRestoration = 'manual';
+        }
+        window.scrollTo({ top: 0, left: 0, behavior: 'instant' as ScrollBehavior });
+        document.documentElement.scrollTop = 0;
+        document.body.scrollTop = 0;
       }
-      window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
-    }
-  }, [pathname]);
+    }, [pathname]);
 
-  return (
-    <>
-      <PipeSplashOverlay />
-      <SiteHeader />
-      <main>{children}</main>
-      <CTA />
-      <SiteFooter />
-    </>
-  );
-}
+    useEffect(() => {
+      if (typeof window === 'undefined') return;
+      const resetScroll = () => {
+        window.scrollTo({ top: 0, left: 0, behavior: 'instant' as ScrollBehavior });
+        document.documentElement.scrollTop = 0;
+        document.body.scrollTop = 0;
+      };
+      resetScroll();
+      const raf = window.requestAnimationFrame(resetScroll);
+      const timer = window.setTimeout(resetScroll, 60);
+      return () => {
+        window.cancelAnimationFrame(raf);
+        window.clearTimeout(timer);
+      };
+    }, [pathname]);
+
+    return (
+      <>
+        <SiteHeader />
+        <main>{children}</main>
+        <CTA />
+        <SiteFooter />
+        <PipeSplashOverlay />
+      </>
+    );
+  }
 

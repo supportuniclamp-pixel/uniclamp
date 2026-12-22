@@ -1,6 +1,7 @@
 "use client";
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
+import { toast } from 'react-toastify';
 import { Button } from '@/components/ui/button';
 
 export function CategoryForm({ initialData }: { initialData?: any }) {
@@ -37,14 +38,16 @@ export function CategoryForm({ initialData }: { initialData?: any }) {
       });
       
       if (res.ok) {
+        toast.success(initialData ? 'Category updated successfully!' : 'Category created successfully!');
         router.push('/admin/categories');
         router.refresh();
       } else {
         const err = await res.json();
-        alert(err.error || 'Something went wrong');
+        toast.error(err.error || 'Failed to save category');
       }
     } catch (error) {
       console.error(error);
+      toast.error('An unexpected error occurred while saving.');
     } finally {
       setLoading(false);
     }

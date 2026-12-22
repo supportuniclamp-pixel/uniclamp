@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useRef } from "react";
+import { toast } from "react-toastify";
 import {
   Dialog,
   DialogContent,
@@ -127,7 +128,9 @@ export function BulkImportModal({ isOpen, onClose, onSuccess }: BulkImportModalP
       const data = await res.json();
 
       if (!res.ok) {
-        setGeneralError(data.error || "Failed to process bulk import.");
+        const msg = data.error || "Failed to process bulk import.";
+        setGeneralError(msg);
+        toast.error(msg);
         if (data.details) {
           setSummary({
             totalRecords: 0,
@@ -150,12 +153,17 @@ export function BulkImportModal({ isOpen, onClose, onSuccess }: BulkImportModalP
           errors: data.errors || [],
         });
         if (data.importedCount > 0) {
+          toast.success(`Imported ${data.importedCount} ${data.importedCount === 1 ? "product" : "products"}`);
           onSuccess();
+        } else {
+          toast.info("Bulk import finished with no new products added");
         }
       }
     } catch (err: any) {
       console.error(err);
-      setGeneralError(err.message || "Network error while uploading products.");
+      const msg = err.message || "Network error while uploading products.";
+      setGeneralError(msg);
+      toast.error(msg);
     } finally {
       setIsUploading(false);
     }
@@ -186,7 +194,9 @@ export function BulkImportModal({ isOpen, onClose, onSuccess }: BulkImportModalP
       const data = await res.json();
 
       if (!res.ok) {
-        setGeneralError(data.error || "Failed to import sample catalogue.");
+        const msg = data.error || "Failed to import sample catalogue.";
+        setGeneralError(msg);
+        toast.error(msg);
       } else {
         setSummary({
           totalRecords: data.totalRecords || 0,
@@ -198,12 +208,17 @@ export function BulkImportModal({ isOpen, onClose, onSuccess }: BulkImportModalP
           errors: data.errors || [],
         });
         if (data.importedCount > 0) {
+          toast.success(`Imported ${data.importedCount} sample products`);
           onSuccess();
+        } else {
+          toast.info("Sample products already exist in catalogue");
         }
       }
     } catch (err: any) {
       console.error(err);
-      setGeneralError(err.message || "Failed to quick-import sample products.");
+      const msg = err.message || "Failed to quick-import sample products.";
+      setGeneralError(msg);
+      toast.error(msg);
     } finally {
       setIsTemplateLoading(false);
     }
@@ -211,7 +226,7 @@ export function BulkImportModal({ isOpen, onClose, onSuccess }: BulkImportModalP
 
   return (
     <Dialog open={isOpen} onOpenChange={(open) => !open && handleClose()}>
-      <DialogContent className="max-w-3xl max-h-[90vh] overflow-y-auto sm:max-w-2xl md:max-w-3xl">
+      <DialogContent className="w-[calc(100%-1.5rem)] max-w-3xl max-h-[90dvh] overflow-y-auto p-4 sm:p-6 sm:max-w-2xl md:max-w-3xl">
         <DialogHeader>
           <div className="flex items-center gap-2">
             <div className="w-9 h-9 rounded-lg bg-primary/10 text-primary flex items-center justify-center">
@@ -259,7 +274,7 @@ export function BulkImportModal({ isOpen, onClose, onSuccess }: BulkImportModalP
         </div>
 
         {/* 1-Click Import Option */}
-        <div className="flex items-center justify-between bg-primary/5 border border-primary/20 rounded-xl p-3.5">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-primary/5 border border-primary/20 rounded-xl p-3.5">
           <div className="flex items-center gap-2.5">
             <Sparkles className="w-5 h-5 text-primary shrink-0" />
             <div>
@@ -464,7 +479,7 @@ export function BulkImportModal({ isOpen, onClose, onSuccess }: BulkImportModalP
         )}
 
         {/* Footer Actions */}
-        <div className="flex items-center justify-end gap-3 pt-4 border-t border-slate-200">
+        <div className="flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-end gap-3 pt-4 border-t border-slate-200">
           <Button variant="outline" onClick={handleClose} disabled={isUploading}>
             {summary ? "Done" : "Cancel"}
           </Button>

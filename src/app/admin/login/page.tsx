@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { toast } from "react-toastify";
 import { Button } from "@/components/ui/button";
 
 export default function AdminLogin() {
@@ -26,12 +27,17 @@ export default function AdminLogin() {
       const data = await res.json();
 
       if (res.ok) {
+        toast.success("Signed in to UNIclamp Admin");
         router.push("/admin/dashboard");
       } else {
-        setError(data.error || "Login failed");
+        const msg = data.error || "Login failed";
+        setError(msg);
+        toast.error(msg);
       }
     } catch (err) {
-      setError("An unexpected error occurred");
+      const msg = "An unexpected error occurred";
+      setError(msg);
+      toast.error(msg);
     } finally {
       setLoading(false);
     }

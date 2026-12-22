@@ -1,5 +1,6 @@
 "use client";
 import { useState, useEffect } from 'react';
+import { toast } from 'react-toastify';
 import { Button } from '@/components/ui/button';
 import { Trash2, Mail, Phone, Building, Calendar, CheckCircle } from 'lucide-react';
 
@@ -26,23 +27,35 @@ export default function EnquiriesPage() {
   const handleDelete = async (id: string) => {
     if (!confirm('Are you sure you want to delete this enquiry?')) return;
     try {
-      await fetch(`/api/enquiries/${id}`, { method: 'DELETE' });
-      fetchEnquiries();
+      const res = await fetch(`/api/enquiries/${id}`, { method: 'DELETE' });
+      if (res.ok) {
+        toast.success('Enquiry deleted');
+        fetchEnquiries();
+      } else {
+        toast.error('Failed to delete enquiry');
+      }
     } catch (err) {
       console.error(err);
+      toast.error('Error deleting enquiry');
     }
   };
 
   const handleStatusChange = async (id: string, newStatus: string) => {
     try {
-      await fetch(`/api/enquiries/${id}`, {
+      const res = await fetch(`/api/enquiries/${id}`, {
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ status: newStatus }),
       });
-      fetchEnquiries();
+      if (res.ok) {
+        toast.success(`Enquiry marked as ${newStatus}`);
+        fetchEnquiries();
+      } else {
+        toast.error('Failed to update enquiry status');
+      }
     } catch (err) {
       console.error(err);
+      toast.error('Error updating enquiry status');
     }
   };
 

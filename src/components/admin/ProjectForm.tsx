@@ -1,6 +1,7 @@
 "use client";
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
+import { toast } from 'react-toastify';
 import { Button } from '@/components/ui/button';
 import { Trash2 } from 'lucide-react';
 
@@ -76,9 +77,10 @@ export function ProjectForm({ initialData }: { initialData?: any }) {
 
       const result = await res.json();
       setFormData(prev => ({ ...prev, image: result.url }));
+      toast.success('Project image uploaded');
     } catch (err: any) {
       console.error(err);
-      alert(err.message || 'Image upload failed');
+      toast.error(err.message || 'Image upload failed');
     } finally {
       setUploadingImage(false);
     }
@@ -99,14 +101,16 @@ export function ProjectForm({ initialData }: { initialData?: any }) {
       });
 
       if (res.ok) {
+        toast.success(initialData ? 'Project updated successfully!' : 'Project created successfully!');
         router.push('/admin/projects');
         router.refresh();
       } else {
         const err = await res.json();
-        alert(err.error || 'Something went wrong');
+        toast.error(err.error || 'Failed to save project');
       }
     } catch (error) {
       console.error(error);
+      toast.error('An unexpected error occurred while saving.');
     } finally {
       setLoading(false);
     }
@@ -266,8 +270,11 @@ export function ProjectForm({ initialData }: { initialData?: any }) {
         </div>
       </div>
 
-      <div>
-        <label className="block text-sm font-medium text-gray-700 mb-1">Project Image</label>
+      <div className="border border-gray-200 p-4 rounded-md bg-gray-50 space-y-3">
+        <label className="block text-sm font-semibold text-gray-800">Project Image</label>
+        <p className="text-xs text-gray-500">
+          Displayed on project cards, hero banner, and the Project Details showcase frame.
+        </p>
         <div className="flex items-center gap-4">
           <input
             type="file"
@@ -281,27 +288,35 @@ export function ProjectForm({ initialData }: { initialData?: any }) {
               Uploading to Cloudinary...
             </span>
           )}
-          {formData.image && !uploadingImage && (
+        </div>
+        <input
+          type="text"
+          placeholder="Or paste direct image URL (https://...)"
+          value={formData.image.startsWith('data:') ? '' : formData.image}
+          onChange={(e) => setFormData(prev => ({ ...prev, image: e.target.value }))}
+          className="w-full p-2 border border-gray-300 rounded-md text-sm bg-white"
+        />
+        {formData.image && !uploadingImage && (
+          <div className="flex items-center gap-4 p-3 bg-white border border-gray-200 rounded-md">
             <div className="relative inline-block flex-shrink-0">
               <img src={formData.image} alt="Preview" className="h-16 w-24 object-cover rounded-md border border-gray-200" />
               <button
                 type="button"
                 onClick={() => setFormData(prev => ({ ...prev, image: '' }))}
                 className="absolute -top-2 -right-2 bg-red-500 text-white rounded-full p-1 hover:bg-red-600 shadow-sm"
+                title="Remove image"
               >
                 <Trash2 size={12} />
               </button>
             </div>
-          )}
-        </div>
-        <p className="text-xs text-gray-500 mt-1">Or paste direct image URL below if not uploading a file:</p>
-        <input
-          type="text"
-          placeholder="https://images.unsplash.com/..."
-          value={formData.image.startsWith('data:') ? '' : formData.image}
-          onChange={(e) => setFormData(prev => ({ ...prev, image: e.target.value }))}
-          className="w-full mt-1 p-2 border border-gray-300 rounded-md text-sm"
-        />
+            <div className="text-xs text-gray-600 min-w-0 flex-1">
+              <span className="font-semibold text-green-700 block mb-0.5">✓ Image Ready</span>
+              <a href={formData.image} target="_blank" rel="noopener noreferrer" className="text-primary underline truncate block" title={formData.image}>
+                {formData.image}
+              </a>
+            </div>
+          </div>
+        )}
       </div>
 
       <div className="flex items-center gap-2 pt-2">

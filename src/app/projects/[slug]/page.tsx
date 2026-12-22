@@ -4,6 +4,9 @@ import { projects as defaultProjects, images } from '@/lib/site-data';
 import dbConnect from '@/lib/db';
 import Project from '@/models/Project';
 
+export const dynamic = 'force-dynamic';
+export const revalidate = 0;
+
 export default async function Detail({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const decodedSlug = decodeURIComponent(slug);

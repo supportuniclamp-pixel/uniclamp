@@ -32,6 +32,7 @@ export function ProductImageZoom({
   const activeSrc = validImages[activeIndex] || validImages[0] || '';
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (typeof window !== 'undefined' && !window.matchMedia('(hover: hover)').matches) return;
     const rect = e.currentTarget.getBoundingClientRect();
     const x = ((e.clientX - rect.left) / rect.width) * 100;
     const y = ((e.clientY - rect.top) / rect.height) * 100;
@@ -53,7 +54,11 @@ export function ProductImageZoom({
     <>
       <div className="space-y-3">
         <div
-          onMouseEnter={() => setIsHovering(true)}
+          onMouseEnter={() => {
+            if (typeof window !== 'undefined' && window.matchMedia('(hover: hover)').matches) {
+              setIsHovering(true);
+            }
+          }}
           onMouseLeave={() => setIsHovering(false)}
           onMouseMove={handleMouseMove}
           onClick={openLightbox}
@@ -123,7 +128,7 @@ export function ProductImageZoom({
 
       <Dialog open={modalOpen} onOpenChange={setModalOpen}>
         <DialogContent className="max-w-4xl w-[95vw] p-0 overflow-hidden border-border bg-white shadow-2xl">
-          <DialogHeader className="px-5 py-3.5 pr-12 border-b border-gray-200 bg-gray-50 flex flex-row items-center justify-between gap-4 space-y-0">
+          <DialogHeader className="px-4 sm:px-5 py-3.5 pr-12 border-b border-gray-200 bg-gray-50 flex flex-col sm:flex-row sm:items-center justify-between gap-3 space-y-0">
             <div className="min-w-0">
               <DialogTitle className="text-sm sm:text-base font-bold text-primary truncate">
                 {alt}
